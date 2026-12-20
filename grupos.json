@@ -1,0 +1,367 @@
+{
+ "act": "07/12/2026",
+ "general": true,
+ "mat": [
+  {
+   "n": "Matemática I",
+   "a": 1,
+   "c": 1,
+   "wa": true,
+   "tg": 0
+  },
+  {
+   "n": "Química Básica",
+   "a": 1,
+   "c": 1,
+   "wa": true,
+   "tg": 0
+  },
+  {
+   "n": "Biología General",
+   "a": 1,
+   "c": 1,
+   "wa": true,
+   "tg": 0
+  },
+  {
+   "n": "Inglés Básico",
+   "a": 1,
+   "c": 1,
+   "wa": true,
+   "tg": 0
+  },
+  {
+   "n": "Matemática II",
+   "a": 1,
+   "c": 2,
+   "wa": true,
+   "tg": 0
+  },
+  {
+   "n": "Física A",
+   "a": 1,
+   "c": 2,
+   "wa": true,
+   "tg": 0
+  },
+  {
+   "n": "Anatomía",
+   "a": 1,
+   "c": 2,
+   "wa": true,
+   "tg": 0
+  },
+  {
+   "n": "Química General",
+   "a": 1,
+   "c": 2,
+   "wa": true,
+   "tg": 0
+  },
+  {
+   "n": "Introducción a la Problemática Farmacéutica",
+   "a": 1,
+   "c": 2,
+   "wa": true,
+   "tg": 0
+  },
+  {
+   "n": "Inglés Técnico",
+   "a": 1,
+   "c": 2,
+   "wa": true,
+   "tg": 0
+  },
+  {
+   "n": "Histología",
+   "a": 2,
+   "c": 1,
+   "wa": true,
+   "tg": 0
+  },
+  {
+   "n": "Física B",
+   "a": 2,
+   "c": 1,
+   "wa": true,
+   "tg": 0
+  },
+  {
+   "n": "Química Inorgánica",
+   "a": 2,
+   "c": 1,
+   "wa": true,
+   "tg": 0
+  },
+  {
+   "n": "Matemática III",
+   "a": 2,
+   "c": 1,
+   "wa": true,
+   "tg": 0
+  },
+  {
+   "n": "Farmacobotánica",
+   "a": 2,
+   "c": 1,
+   "wa": true,
+   "tg": 0
+  },
+  {
+   "n": "Física C",
+   "a": 2,
+   "c": 2,
+   "wa": true,
+   "tg": 0
+  },
+  {
+   "n": "Química Orgánica I",
+   "a": 2,
+   "c": 2,
+   "wa": true,
+   "tg": 0
+  },
+  {
+   "n": "Química Analítica I",
+   "a": 2,
+   "c": 2,
+   "wa": true,
+   "tg": 0
+  },
+  {
+   "n": "Biología Molecular",
+   "a": 2,
+   "c": 2,
+   "wa": true,
+   "tg": 0
+  },
+  {
+   "n": "Bioestadística",
+   "a": 2,
+   "c": 2,
+   "wa": true,
+   "tg": 0
+  },
+  {
+   "n": "Fisicoquímica",
+   "a": 3,
+   "c": 1,
+   "wa": true,
+   "tg": 0
+  },
+  {
+   "n": "Fisiología",
+   "a": 3,
+   "c": 1,
+   "wa": true,
+   "tg": 0
+  },
+  {
+   "n": "Química Orgánica II",
+   "a": 3,
+   "c": 1,
+   "wa": true,
+   "tg": 0
+  },
+  {
+   "n": "Química Analítica II",
+   "a": 3,
+   "c": 1,
+   "wa": true,
+   "tg": 1
+  },
+  {
+   "n": "Microbiología General",
+   "a": 3,
+   "c": 2,
+   "wa": true,
+   "tg": 0
+  },
+  {
+   "n": "Química Biológica",
+   "a": 3,
+   "c": 2,
+   "wa": true,
+   "tg": 0
+  },
+  {
+   "n": "Fisiopatología",
+   "a": 3,
+   "c": 2,
+   "wa": true,
+   "tg": 0
+  },
+  {
+   "n": "Biofarmacia y Farmacocinética",
+   "a": 3,
+   "c": 2,
+   "wa": true,
+   "tg": 1
+  },
+  {
+   "n": "Metodología de la Investigación",
+   "a": 4,
+   "c": 1,
+   "wa": true,
+   "tg": 0
+  },
+  {
+   "n": "Inmunología",
+   "a": 4,
+   "c": 1,
+   "wa": true,
+   "tg": 0
+  },
+  {
+   "n": "Farmacognosia",
+   "a": 4,
+   "c": 1,
+   "wa": true,
+   "tg": 0
+  },
+  {
+   "n": "Farmacología I",
+   "a": 4,
+   "c": 1,
+   "wa": true,
+   "tg": 1
+  },
+  {
+   "n": "Farmacotecnia I",
+   "a": 4,
+   "c": 1,
+   "wa": true,
+   "tg": 0
+  },
+  {
+   "n": "Bromatología",
+   "a": 4,
+   "c": 2,
+   "wa": true,
+   "tg": 0
+  },
+  {
+   "n": "Biotecnología Farmacéutica",
+   "a": 4,
+   "c": 2,
+   "wa": true,
+   "tg": 1
+  },
+  {
+   "n": "Química Medicinal",
+   "a": 4,
+   "c": 2,
+   "wa": true,
+   "tg": 0
+  },
+  {
+   "n": "Ejercicio y Administración",
+   "a": 4,
+   "c": 2,
+   "wa": true,
+   "tg": 1
+  },
+  {
+   "n": "Farmacotecnia II",
+   "a": 4,
+   "c": 2,
+   "wa": true,
+   "tg": 0
+  },
+  {
+   "n": "Farmacología II",
+   "a": 4,
+   "c": 2,
+   "wa": true,
+   "tg": 1
+  },
+  {
+   "n": "Higiene",
+   "a": 5,
+   "c": 1,
+   "wa": true,
+   "tg": 0
+  },
+  {
+   "n": "Farmacotecnia III",
+   "a": 5,
+   "c": 1,
+   "wa": true,
+   "tg": 0
+  },
+  {
+   "n": "Electiva I",
+   "a": 5,
+   "c": 1,
+   "wa": true,
+   "tg": 0
+  },
+  {
+   "n": "Aseguramiento de la Calidad",
+   "a": 5,
+   "c": 1,
+   "wa": true,
+   "tg": 0
+  },
+  {
+   "n": "Gestión de los Servicios Farmacéuticos",
+   "a": 5,
+   "c": 1,
+   "wa": true,
+   "tg": 1
+  },
+  {
+   "n": "Farmacoeconomía",
+   "a": 5,
+   "c": 1,
+   "wa": true,
+   "tg": 1
+  },
+  {
+   "n": "Electiva II",
+   "a": 5,
+   "c": 2,
+   "wa": true,
+   "tg": 1
+  },
+  {
+   "n": "Valoración Biológica",
+   "a": 5,
+   "c": 2,
+   "wa": true,
+   "tg": 1
+  },
+  {
+   "n": "Toxicología Farmacéutica",
+   "a": 5,
+   "c": 2,
+   "wa": true,
+   "tg": 1
+  },
+  {
+   "n": "Introducción a la Atención Primaria de la Salud",
+   "a": 5,
+   "c": 0,
+   "wa": true,
+   "tg": 1
+  },
+  {
+   "n": "Prácticas profesionales",
+   "a": 5,
+   "c": 0,
+   "wa": true,
+   "tg": 0
+  }
+ ],
+ "extra": [
+  {
+   "n": "Ofertas laborales de farma (Telegram)"
+  },
+  {
+   "n": "Laboratorios y referencias laborales (Telegram)"
+  },
+  {
+   "n": "Material por materia, ej. Orgánica I (Telegram)"
+  }
+ ]
+}
