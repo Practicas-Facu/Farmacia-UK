@@ -377,7 +377,7 @@ async function pdfLines(file,pb){
         rows.sort((a,b)=>a.y-b.y);cols.push(rows.map(r=>r.p.sort((a,b)=>a[0]-b[0]).map(p=>p[1]).join(' ')))}
     }else{
       if(!ocr){pb.set('El PDF es una imagen: reconociendo el texto (la primera vez descarga ~3 MB)…',0);await loadScript(TESS+'tesseract.min.js');
-        const b64=await (await fetch('ocr/spa.txt')).text();const wsrc=`const B='${b64.trim()}';const F=self.fetch;self.fetch=(u,o)=>String(u).endsWith('/spa.traineddata.gz')?Promise.resolve(new Response(Uint8Array.from(atob(B),c=>c.charCodeAt(0)))):F(u,o);importScripts('${TESS}worker.min.js');`;
+        const rq=await fetch('ocr/spa.txt');if(!rq.ok)throw new Error('falta ocr/spa.txt');const b64=(await rq.text()).replace(/\s+/g,'');if(!/^[A-Za-z0-9+\/=]{1000,}$/.test(b64))throw new Error('ocr/spa.txt inválido');const wsrc=`const B='${b64.trim()}';const F=self.fetch;self.fetch=(u,o)=>String(u).endsWith('/spa.traineddata.gz')?Promise.resolve(new Response(Uint8Array.from(atob(B),c=>c.charCodeAt(0)))):F(u,o);importScripts('${TESS}worker.min.js');`;
         ocr=await Tesseract.createWorker('spa',1,{workerPath:URL.createObjectURL(new Blob([wsrc],{type:'text/javascript'})),workerBlobURL:false,corePath:'https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1',langPath:'https://local.invalid/ocr',gzip:true,cacheMethod:'none',
           logger:m=>{if(m.status==='recognizing text')pb.set(`Reconociendo el texto de la hoja ${n} de ${doc.numPages}…`,((n-1)+(m.progress||0))/doc.numPages)}});
         await ocr.setParameters({tessedit_pageseg_mode:'6'})}
