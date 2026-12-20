@@ -449,6 +449,16 @@ const REGOK=new Set(['R','A','P','E']),APROK=new Set(['A','P','E']);
 function car(){const c=P.carrera;if(!c||typeof c!=='object'||!c.m||typeof c.m!=='object')P.carrera={plan:'uk45',m:{},l:0,...(c&&typeof c==='object'?c:{}),m:(c&&c.m&&typeof c.m==='object')?c.m:{}};return P.carrera}
 function carSave(){car().l=Date.now();save()}
 const numList=s=>String(s||'').split(/[,;\s]+/).map(x=>parseFloat(x.replace(',','.'))).filter(x=>!isNaN(x)&&x>=0&&x<=10);
+const LLM=['marzo','julio','diciembre'];
+function regInfo(rq,ap,ins){if(!rq)return null;const [y,c]=rq.split('-').map(Number);if(!y||!c)return null;
+  const ll=c===1?[['julio',y],['diciembre',y],['marzo',y+1]]:[['diciembre',y],['marzo',y+1],['julio',y+1]];
+  const last=c===1?['julio',y+2]:['diciembre',y+2];
+  const now=new Date(),m=now.getMonth()+1,Y=now.getFullYear();
+  const mi={marzo:3,julio:8,diciembre:12};const past=([n,yy])=>yy<Y||(yy===Y&&mi[n]<m);
+  const venc=past(last);const freeOk=!past(ll[2]);
+  const apl=numList(ap).filter(n=>n<4).length;const insc=parseInt(ins)||0;
+  return{ll,last,venc,freeOk,apl,insc}}
+function regOpts(sel){const y=new Date().getFullYear();const o=['<option value="">¿Cuándo regularizaste?</option>'];for(let a=y;a>=y-4;a--)for(const c of[2,1]){const v=a+'-'+c;o.push(`<option value="${v}" ${v===sel?'selected':''}>${c}.º cuatrimestre ${a}</option>`)}return o.join('')}
 async function viewCarrera(){
   app.innerHTML='<p class="loading">Cargando el plan…</p>';const I=await loadInfo();if(location.hash!=='#carrera')return;
   const C=car();const pl=I.planes.find(p=>p.id===C.plan)||I.planes[0];if(!pl){app.innerHTML='<div class="empty">No se pudo cargar el plan.</div>';return}
@@ -472,7 +482,17 @@ async function viewCarrera(){
       <div class="cmeta">${x.req.length?'Correlativas: '+esc(reqNames(x).join(', ')):'Sin correlativas'}</div>${hor}<div>${b}${rb}</div></div>
       <div class="cin"><select class="inp cs" aria-label="Estado de ${esc(x.nombre)}">${CST.map(([v,n])=>`<option value="${v}" ${v===s?'selected':''}>${n}</option>`).join('')}</select>
       ${['A','P'].includes(s)?`<label class="cl">Nota <input class="inp cn" inputmode="decimal" value="${esc(r.nota||'')}" placeholder="4 a 10"></label>`:''}
-      ${['A','P','R'].includes(s)?`<label class="cl">Aplazos <input class="inp ca" value="${esc(r.ap||'')}" placeholder="ej: 2, 3"></label>`:''}</div></div>`};
+      ${['A','P','R'].includes(s)?`<label class="cl">Aplazos <input class="inp ca" value="${esc(r.ap||'')}" placeholder="ej: 2, 3"></label>`:''}
+      ${s==='R'?`<label class="cl">Regularizada en <select class="inp crq" style="width:auto">${regOpts(r.rq||'')}</select></label><label class="cl">Veces que te anotaste al final <input class="inp cins" inputmode="numeric" value="${esc(r.ins||'')}" placeholder="0" style="width:4em"></label>`:''}</div>
+      ${s==='R'?regBox(r):''}</div>`};
+  function regBox(r){const g=regInfo(r.rq,r.ap,r.ins);if(!g)return '<div class="cmeta" style="flex-basis:100%">Elegí cuándo la regularizaste y te digo hasta cuándo vale la regularidad y hasta qué llamado tenés el final sin cargo.</div>';
+    const L=([n,y])=>n+' '+y;const warn=g.venc||g.apl>=3||g.insc>=5;
+    return `<div class="cmeta" style="flex-basis:100%;margin-top:4px;padding:6px 8px;border-radius:8px;background:${warn?'var(--kobg)':'var(--okbg)'};border:1px solid ${warn?'var(--ko)':'var(--ok)'};color:var(--ink)">
+      <b>Regularidad:</b> ${g.venc?'<b style="color:var(--ko)">vencida</b> (ya pasaron los 2 años académicos: tendrías que rendirla libre o recursarla)':'vale 2 años académicos: hasta el llamado de <b>'+L(g.last)+'</b> inclusive (aprox.)'}.<br>
+      <b>Final sin cargo:</b> ${g.freeOk?'1 sola vez, en cualquiera de los 3 primeros llamados: '+g.ll.map(L).join(', ')+' → <b>hasta '+L(g.ll[2])+'</b>':'ya pasaron los 3 primeros llamados ('+g.ll.map(L).join(', ')+'): los próximos intentos se pagan como derecho de examen'}. <span title="Según lo que repiten los alumnos en el grupo; confirmalo en Alumnos">(según alumnos, a confirmar)</span><br>
+      <b>Te quedan:</b> ${Math.max(0,3-g.apl)} de 3 aplazos y ${Math.max(0,5-g.insc)} de 5 inscripciones al final antes de perder la regularidad${g.apl>=3||g.insc>=5?' — <b style="color:var(--ko)">ya la perdiste por este motivo</b>':''}.
+    </div>`}
+  const VF=x=>{const f=C.vf||'todas';return f==='deben'?!APROK.has(st(x.id)):f==='reg'?st(x.id)==='R':true};
   app.innerHTML=`<h1>Mi carrera</h1><p class="lead">Cargá el estado y la nota de cada materia: la app te dice qué podés cursar, qué finales podés rendir, tu promedio y cuánto te falta. Lo que cargás es tuyo: se guarda solo en tu cuenta y en este dispositivo, nadie más lo ve.</p>
   <div class="cplan"><label for="cpl"><b>Plan</b></label> <select id="cpl" class="inp" style="width:auto;max-width:100%">${I.planes.map(p=>`<option value="${esc(p.id)}" ${p.id===pl.id?'selected':''}>${esc(p.nombre)}</option>`).join('')}</select><p class="cmeta">${esc(pl.nota||'')}</p><p><button class="btn" id="cimp">${C.imp?'Cargar un archivo nuevo (Excel o PDF)':'Importar mis notas (Excel o PDF)'}</button>${C.imp?` <span class="cmeta">Última carga: ${esc(C.imp.f)}, ${new Date(C.imp.at).toLocaleDateString('es-AR')}</span>`:''} <input type="file" id="cfile" accept=".xlsx,.xlsm,.pdf,application/pdf,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden></p><p class="cmeta">Elegís el <b>PDF del «Informe de estado académico»</b> que da el sistema de gestión, o una planilla .xlsx con columnas Materia, Estado y Nota. Se lee en tu dispositivo: el archivo no se sube a ningún lado. Cada vez que la facultad te dé un informe nuevo, cargalo de nuevo: se actualizan las materias que trae y lo que marcaste a mano en las demás (regulares, cursando, aplazos) queda como está.</p></div>
   <div class="stats"><div class="stat"><b>${apr.length}/${tot}</b><span>materias aprobadas</span></div><div class="stat"><b>${Math.round(apr.length/tot*100)} %</b><span>de la carrera</span></div><div class="stat"><b>${tot-apr.length}</b><span>te faltan</span></div><div class="stat"><b>${reg.length}</b><span>regulares, falta el final</span></div><div class="stat"><b>${avg(notas)}</b><span>promedio sin aplazos</span></div><div class="stat"><b>${avg(notas.concat(apl))}</b><span>promedio con aplazos</span></div></div>
@@ -481,15 +501,19 @@ async function viewCarrera(){
   <h2>Podés rendir el final</h2><div class="ccl">${habR.length?habR.map(chip).join(''):'<span class="cmeta">Ninguna todavía (tiene que estar regular y con las correlativas aprobadas).</span>'}</div>
   ${cur.length?`<h2>Estás cursando</h2><div class="ccl">${cur.map(chip).join('')}</div>`:''}
   <p class="cmeta">Regla usada (Reglamento de Estudiantes): para <b>cursar</b> alcanza con las correlativas regularizadas; para <b>rendir el final</b> tenés que estar regular y tener las correlativas aprobadas. Confirmá siempre en el sistema de gestión de la facultad.</p>
-  ${years.map(y=>`<h2>${y}.º año</h2><div class="clist">${pl.mats.filter(x=>x.anio===y).map(row).join('')}</div>`).join('')}
+  <div class="cplan" style="margin-top:18px"><label for="cvf"><b>Ver</b></label> <select id="cvf" class="inp" style="width:auto">${[['todas','Todas las materias'],['deben','Las que debo (sin aprobar)'],['reg','Regulares (falta el final)']].map(([v,n])=>`<option value="${v}" ${v===(C.vf||'todas')?'selected':''}>${n}</option>`).join('')}</select> <span class="cmeta">${(()=>{const n=pl.mats.filter(VF).length;return n+' materia'+(n===1?'':'s')})()}</span></div>
+  ${years.map(y=>{const L=pl.mats.filter(x=>x.anio===y&&VF(x));return L.length?`<h2>${y}.º año</h2><div class="clist">${L.map(row).join('')}</div>`:''}).join('')||'<p class="cmeta">No hay materias para mostrar con este filtro.</p>'}
   <p><button class="btn" id="creset" style="color:var(--ko)">Borrar lo cargado en este plan</button></p>`;
   $('#cpl').onchange=e=>{car().plan=e.target.value;carSave();viewCarrera()};
+  $('#cvf').onchange=e=>{car().vf=e.target.value;carSave();const y=scrollY;viewCarrera().then(()=>scrollTo(0,y))};
   $('#cimp').onclick=()=>$('#cfile').click();$('#cfile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(/\.pdf$/i.test(f.name)||f.type==='application/pdf'){const r=await importEstadoPdf(f,I);if(!r)return;const C2=car();C2.plan=r.pl.id;C2.imp={f:f.name,at:Date.now()};const M2=C2.m[r.pl.id]||(C2.m[r.pl.id]={});for(const z of r.res){const o=M2[z.x.id]||(M2[z.x.id]={});o.e=z.e;if(z.nota)o.nota=z.nota;else delete o.nota}carSave();viewCarrera()}else if(await importNotas(f,pl,M,I.planes)){car().imp={f:f.name,at:Date.now()};carSave();viewCarrera()}};
   $('#creset').onclick=async()=>{if(await dlg('¿Borrar todo lo que cargaste en este plan?',['Cancelar','Borrar'])===1){delete car().m[pl.id];carSave();viewCarrera()}};
   app.querySelectorAll('.crow').forEach(el=>{const id=el.dataset.id;const r=()=>M[id]||(M[id]={});
     el.querySelector('.cs').onchange=e=>{r().e=e.target.value;if(!r().e)delete M[id];carSave();const y=scrollY;viewCarrera().then(()=>scrollTo(0,y))};
     const n=el.querySelector('.cn');if(n)n.onchange=e=>{const v=parseFloat(e.target.value.replace(',','.'));r().nota=(!isNaN(v)&&v>=1&&v<=10)?String(v).replace('.',','):'';carSave();const y=scrollY;viewCarrera().then(()=>scrollTo(0,y))};
     const a=el.querySelector('.ca');if(a)a.onchange=e=>{r().ap=numList(e.target.value).map(String).join(', ');carSave();const y=scrollY;viewCarrera().then(()=>scrollTo(0,y))};
+    const q=el.querySelector('.crq');if(q)q.onchange=e=>{r().rq=e.target.value;carSave();const y=scrollY;viewCarrera().then(()=>scrollTo(0,y))};
+    const ii=el.querySelector('.cins');if(ii)ii.onchange=e=>{const v=parseInt(e.target.value);r().ins=(!isNaN(v)&&v>=0&&v<=9)?String(v):'';carSave();const y=scrollY;viewCarrera().then(()=>scrollTo(0,y))};
   });
 }
 async function viewConsultas(){
