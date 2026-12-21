@@ -281,6 +281,7 @@ table.cmp{border-collapse:collapse;width:100%;font-size:15px;min-width:520px}
 .gbtn{display:inline-block;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;text-decoration:none;color:#fff}
 .gwa{background:#1f9d55}.gtg{background:#2a8bd0}
 .gbtn.off{background:transparent;border:1.5px solid currentColor;font-weight:600}
+button.gbtn{font:inherit;font-size:13px;cursor:pointer}button.gbtn:hover{filter:brightness(1.15)}
 .gwa.off{color:#1f9d55}.gtg.off{color:#2a8bd0}
 </style>
 <script>
@@ -581,8 +582,8 @@ let GR=null,grQ='';
 async function viewMaterias(){
   if(!GR){app.innerHTML='<p class="loading">Cargando materias…</p>';try{GR=await (await fetch('grupos.json',{cache:'no-cache'})).json()}catch(e){app.innerHTML='<div class="empty">No se pudieron cargar las materias.</div>';return}if(location.hash!=='#materias')return}
   const pub=typeof GR.general!=='string';
-  const wa=u=>typeof u==='string'?`<a class="gbtn gwa" href="${esc(u)}" target="_blank" rel="noopener">WhatsApp ↗</a>`:u?'<span class="gbtn gwa off">Grupo de WhatsApp</span>':'';
-  const tg=t=>Array.isArray(t)?t.map(u=>`<a class="gbtn gtg" href="${esc(u)}" target="_blank" rel="noopener">Telegram ↗</a>`).join(''):t?'<span class="gbtn gtg off">Grupo de Telegram</span>':'';
+  const wa=u=>typeof u==='string'?`<a class="gbtn gwa" href="${esc(u)}" target="_blank" rel="noopener">WhatsApp ↗</a>`:u?'<button type="button" class="gbtn gwa off gask">Grupo de WhatsApp</button>':'';
+  const tg=t=>Array.isArray(t)?t.map(u=>`<a class="gbtn gtg" href="${esc(u)}" target="_blank" rel="noopener">Telegram ↗</a>`).join(''):t?'<button type="button" class="gbtn gtg off gask">Grupo de Telegram</button>':'';
   const q=grQ.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
   const ok=x=>!q||x.n.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').includes(q);
   const card=x=>`<div class="gcard"><b>${esc(x.n)}</b><div class="glinks">${wa(x.wa)}${tg(x.tg)}</div></div>`;
@@ -595,8 +596,9 @@ async function viewMaterias(){
   ${GR.general?`<div class="gcard gmain"><b>Grupo general UK</b><div class="glinks">${wa(GR.general)}</div></div>`:''}
   <input id="gq" class="inp" type="search" placeholder="Buscar materia" value="${esc(grQ)}" style="max-width:420px;margin-top:14px">
   ${html||'<div class="empty">No hay materias con ese nombre.</div>'}
-  ${ex.length?`<h2>Otros grupos</h2><div class="ggrid">${ex.map(e=>`<div class="gcard"><b>${esc(e.n)}</b><div class="glinks">${e.tg?`<a class="gbtn gtg" href="${esc(e.tg)}" target="_blank" rel="noopener">Telegram ↗</a>`:'<span class="gbtn gtg off">Telegram</span>'}</div></div>`).join('')}</div>`:''}
+  ${ex.length?`<h2>Otros grupos</h2><div class="ggrid">${ex.map(e=>`<div class="gcard"><b>${esc(e.n)}</b><div class="glinks">${e.tg?`<a class="gbtn gtg" href="${esc(e.tg)}" target="_blank" rel="noopener">Telegram ↗</a>`:'<button type="button" class="gbtn gtg off gask">Telegram</button>'}</div></div>`).join('')}</div>`:''}
   <p class="cmeta">Listado del ${esc(GR.act)}, tomado de los grupos de la facultad. Los grupos de Telegram son de años anteriores y algunos links pueden haber vencido. Solo materias de Farmacia.</p>`;
+  app.querySelectorAll('.gask').forEach(b=>b.onclick=()=>dlgOk('<b style="font-size:20px">¡Pedíselo a tu compañero de confianza!</b><p class="cmeta">Los links de los grupos son de uso exclusivo para alumnos y no se publican en esta página.</p>'));
   const gi=$('#gq');gi.oninput=()=>{grQ=gi.value;clearTimeout(gi._t);gi._t=setTimeout(()=>{viewMaterias();const n=$('#gq');n.focus();n.setSelectionRange(n.value.length,n.value.length)},250)};
 }
 
